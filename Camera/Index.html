@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NowPlace</title>
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Now<span>Place</span></div>
+
+        <button id="btnNovoNow" class="btn-primary">
+            + Criar Now
+        </button>
+    </header>
+
+    <main>
+
+        <!-- TELA PRINCIPAL -->
+        <section id="home">
+
+            <div class="hero">
+                <h1>O que está acontecendo <span>agora?</span></h1>
+
+                <p>
+                    Mostre onde você está e o que está fazendo neste momento.
+                </p>
+
+                <button id="btnComecar" class="btn-primary">
+                    Criar meu Now
+                </button>
+            </div>
+
+            <div id="bloqueio" class="bloqueio hidden">
+                <div class="lock-icon">🔒</div>
+
+                <h2>Nows bloqueados</h2>
+
+                <p>
+                    Para ver os Nows de outras pessoas próximas,
+                    você precisa publicar o seu próprio Now nas últimas 24 horas.
+                </p>
+
+                <button id="btnPostarBloqueio" class="btn-primary">
+                    Criar Now
+                </button>
+            </div>
+
+            <section id="feed">
+                <h2>📍 Nows próximos</h2>
+
+                <div id="listaNows"></div>
+            </section>
+
+        </section>
+
+
+        <!-- TELA DA CÂMERA -->
+        <section id="cameraScreen" class="screen hidden">
+
+            <div class="camera-header">
+                <button id="btnVoltar">← Voltar</button>
+
+                <h2 id="cameraTitulo">Foto do ambiente</h2>
+
+                <span id="etapa">1/2</span>
+            </div>
+
+            <div class="camera-container">
+
+                <video id="video" autoplay playsinline></video>
+
+                <canvas id="canvas"></canvas>
+
+                <div id="cameraMensagem">
+                    Aponte a câmera para o ambiente
+                </div>
+
+            </div>
+
+            <button id="btnCapturar" class="capture-button">
+                📷
+            </button>
+
+        </section>
+
+
+        <!-- CONFIRMAÇÃO -->
+        <section id="confirmacao" class="screen hidden">
+
+            <h1>Seu Now</h1>
+
+            <p class="subtitle">
+                Confira suas fotos antes de publicar.
+            </p>
+
+            <div class="preview">
+
+                <div id="fotoAmbienteBox" class="foto-box principal"
+                     draggable="true">
+
+                    <img id="fotoAmbiente" alt="Foto do ambiente">
+
+                    <span>Ambiente</span>
+
+                </div>
+
+                <div id="fotoSelfieBox" class="foto-box secundario"
+                     draggable="true">
+
+                    <img id="fotoSelfie" alt="Selfie">
+
+                    <span>Selfie</span>
+
+                </div>
+
+            </div>
+
+            <p class="drag-info">
+                🖱️ Arraste uma foto sobre a outra para trocar a foto principal.
+            </p>
+
+            <div class="local-info">
+
+                <div class="location-icon">📍</div>
+
+                <div>
+                    <strong id="localNome">
+                        Buscando localização...
+                    </strong>
+
+                    <p id="coordenadas"></p>
+                </div>
+
+            </div>
+
+            <button id="btnPublicar" class="btn-primary btn-publicar">
+                🚀 Publicar Now
+            </button>
+
+            <button id="btnCancelar" class="btn-secondary">
+                Cancelar
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL DE PERMISSÃO -->
+    <div id="modalPermissao" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-icon">📸</div>
+
+            <h2>Vamos criar seu Now!</h2>
+
+            <p>
+                Precisamos acessar sua câmera e localização
+                para registrar onde você está agora.
+            </p>
+
+            <button id="btnPermitir" class="btn-primary">
+                Permitir acesso
+            </button>
+
+            <button id="btnFecharModal" class="btn-secondary">
+                Cancelar
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="toast"></div>
+
+    <script src="/index.js"></script>
+
+</body>
+</html>
